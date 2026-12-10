@@ -1,6 +1,6 @@
 {
   "bioconductor.enabled": true,
-  "bioconductor.version": "3.24",
+  "bioconductor.version": "3.25",
   "external.libraries": [],
   "ignored.packages": [],
   "lockfile.sanitize": true,
