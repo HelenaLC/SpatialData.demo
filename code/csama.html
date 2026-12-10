@@ -8,7 +8,7 @@
 
 <meta name="author" content="Helena L. Crowell">
 <meta name="author" content="Daria Lazic">
-<meta name="dcterms.date" content="2026-11-23">
+<meta name="dcterms.date" content="2026-12-10">
 
 <title>SpatialData python &amp; spatialdataR mixed workflows – spatialdataR tutorials</title>
 <style>
@@ -103,7 +103,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-44f7b187718e43abfea0560aa82c1a71.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-564dc524ab3cb7df09cf0dfcbec49bb2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -276,7 +276,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 23, 2026</p>
+      <p class="date">December 10, 2026</p>
     </div>
   </div>
   
@@ -1128,7 +1128,7 @@ coordinate systems(1):
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>sdata <span class="op">=</span> sd.read_zarr(r.zs)</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>sdata</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>SpatialData object, with associated Zarr store: /tmp/RtmpSyQDrb/BC_10x_xenium_sdata.zarr
+<pre><code>SpatialData object, with associated Zarr store: /tmp/RtmpSyc3pF/BC_10x_xenium_sdata.zarr
 ├── Images
 │     ├── 'he_image': DataTree[cyx] (3, 2141, 1822), (3, 1070, 911), (3, 535, 455), (3, 267, 227)
 │     └── 'morphology_focus': DataTree[cyx] (4, 2111, 1787), (4, 1055, 893), (4, 527, 446), (4, 263, 223)
@@ -1572,7 +1572,7 @@ coordinate systems(1):
 </section>
 <section id="filtering" class="level3">
 <h3 class="anchored" data-anchor-id="filtering">Filtering</h3>
-<p>The <code>SpatialData</code> object contains a single <code>table</code> element – represented as a <em><a href="https://bioconductor.org/packages/3.24/SingleCellExperiment">SingleCellExperiment</a></em> – annotating <code>cell_boundaries</code>. This <code>table</code> contains the single-cell level data: a gene <span class="math inline">\(\times\)</span> cell count matrix (<code>assay</code> slot <code>"X"</code>), gene/cell metadata (<code>row/colData</code>), as well as spatial coordinates (<code>reducedDim</code> slot <code>"spatial"</code>).</p>
+<p>The <code>SpatialData</code> object contains a single <code>table</code> element – represented as a <em><a href="https://bioconductor.org/packages/3.25/SingleCellExperiment">SingleCellExperiment</a></em> – annotating <code>cell_boundaries</code>. This <code>table</code> contains the single-cell level data: a gene <span class="math inline">\(\times\)</span> cell count matrix (<code>assay</code> slot <code>"X"</code>), gene/cell metadata (<code>row/colData</code>), as well as spatial coordinates (<code>reducedDim</code> slot <code>"spatial"</code>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>(se <span class="ot">&lt;-</span> <span class="fu">table</span>(sd))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1592,7 +1592,7 @@ mainExpName: NULL
 altExpNames(0):</code></pre>
 </div>
 </div>
-<p>Because data are represented as a SCE, we can perform standard processing tasks using tools available in R/Bioc (e.g., <em><a href="https://bioconductor.org/packages/3.24/scrapper">scrapper</a></em>) such as filtering little informative cells based on, e.g., <code>transcript_density</code>:</p>
+<p>Because data are represented as a SCE, we can perform standard processing tasks using tools available in R/Bioc (e.g., <em><a href="https://bioconductor.org/packages/3.25/scrapper">scrapper</a></em>) such as filtering little informative cells based on, e.g., <code>transcript_density</code>:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="co"># exclude cells &lt;2 MADs in log-counts per area</span></span>
 <span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>cpa <span class="ot">&lt;-</span> <span class="fu">log</span>(se<span class="sc">$</span>transcript_counts<span class="sc">/</span>se<span class="sc">$</span>cell_area)</span>
@@ -1781,7 +1781,7 @@ FALSE  TRUE
 </section>
 <section id="structures" class="level4 page-columns page-full">
 <h4 class="anchored" data-anchor-id="structures">Structures</h4>
-<div class="page-columns page-full"><p>The R/Bioconductor package <em><a href="https://bioconductor.org/packages/3.24/sosta">sosta</a></em> <span class="citation" data-cites="Gunz2025-sosta">(<a href="#ref-Gunz2025-sosta" role="doc-biblioref">Gunz et al. 2025</a>)</span> provides tools to identify and quantitatively characterize multi-cellular anatomical structures by modeling cells as a ‘marker’ point process, and delineating spatial structures based on a threshold on cellular ‘intensity’. </p><div class="no-row-height column-margin column-container"><span class="margin-aside">Structures could, for example, represent germinal centers (GC) in tonsil, metastases or tertiary lymphoid structures (TLS) in cancer, etc.</span></div></div>
+<div class="page-columns page-full"><p>The R/Bioconductor package <em><a href="https://bioconductor.org/packages/3.25/sosta">sosta</a></em> <span class="citation" data-cites="Gunz2025-sosta">(<a href="#ref-Gunz2025-sosta" role="doc-biblioref">Gunz et al. 2025</a>)</span> provides tools to identify and quantitatively characterize multi-cellular anatomical structures by modeling cells as a ‘marker’ point process, and delineating spatial structures based on a threshold on cellular ‘intensity’. </p><div class="no-row-height column-margin column-container"><span class="margin-aside">Structures could, for example, represent germinal centers (GC) in tonsil, metastases or tertiary lymphoid structures (TLS) in cancer, etc.</span></div></div>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sosta)</span>
 <span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(spatstat.geom)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1971,7 +1971,7 @@ altExpNames(0):</code></pre>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>R version 4.6.2 (2026-10-29)
+<pre><code>R Under development (unstable) (2026-12-09 r91045)
 Platform: x86_64-pc-linux-gnu
 Running under: Ubuntu 26.04.1 LTS
 
@@ -1993,54 +1993,54 @@ attached base packages:
 [8] base     
 
 other attached packages:
- [1] spatstat.geom_3.8-3         spatstat.univar_3.2-0      
- [3] spatstat.data_3.1-9         sosta_1.5.2                
- [5] RANN_2.6.3                  SingleCellExperiment_1.35.2
- [7] SummarizedExperiment_1.43.0 Biobase_2.73.2             
- [9] GenomicRanges_1.65.4        Seqinfo_1.3.2              
-[11] IRanges_2.47.5              S4Vectors_0.51.10          
-[13] BiocGenerics_0.59.12        generics_0.1.4             
-[15] MatrixGenerics_1.25.0       matrixStats_1.5.0          
-[17] SpatialData.plot_0.99.12    SpatialData.data_0.99.10   
-[19] spatialdataR_0.99.47        reticulate_1.47.0          
-[21] patchwork_1.3.2             scrapper_1.7.9             
-[23] anndataR_1.3.5              ggplot2_4.0.4              
+ [1] spatstat.geom_3.8-4         spatstat.univar_3.2-1      
+ [3] spatstat.data_3.1-9         sosta_1.7.0                
+ [5] RANN_2.6.3                  SingleCellExperiment_1.37.1
+ [7] SummarizedExperiment_1.45.0 Biobase_2.75.1             
+ [9] GenomicRanges_1.67.0        Seqinfo_1.5.0              
+[11] IRanges_2.49.0              S4Vectors_0.53.1           
+[13] BiocGenerics_0.61.1         generics_0.1.4             
+[15] MatrixGenerics_1.27.0       matrixStats_1.5.0          
+[17] SpatialData.plot_1.1.0      SpatialData.data_1.1.1     
+[19] spatialdataR_1.1.0          reticulate_1.47.0          
+[21] patchwork_1.3.2             scrapper_1.9.1             
+[23] anndataR_1.5.0              ggplot2_4.0.5              
 [25] tidyr_1.3.2                 dplyr_1.2.1                
-[27] sf_1.1-3                   
+[27] sf_1.1-4                   
 
 loaded via a namespace (and not attached):
  [1] RColorBrewer_1.1-3       jsonlite_2.0.0           wk_0.9.5                
  [4] magrittr_2.0.5           spatstat.utils_3.2-6     magick_2.9.1            
  [7] farver_2.1.2             rmarkdown_2.32           fs_2.1.0                
-[10] vctrs_0.7.3              spatstat.explore_3.8-3   RCurl_1.98-1.20         
-[13] terra_1.9-50             duckspatial_1.4.0        htmltools_0.5.9         
-[16] S4Arrays_1.13.2          curl_8.1.0               BiocNeighbors_2.7.3     
-[19] SparseArray_1.13.4       KernSmooth_2.23-27       htmlwidgets_1.6.4       
+[10] vctrs_0.7.3              spatstat.explore_3.8-5   RCurl_1.98-1.20         
+[13] terra_1.9-60             duckspatial_1.4.0        htmltools_0.5.9         
+[16] S4Arrays_1.15.0          curl_8.2.0               BiocNeighbors_2.9.1     
+[19] SparseArray_1.15.0       KernSmooth_2.23-27       htmlwidgets_1.6.4       
 [22] httr2_1.3.0              uuid_1.2-2               lifecycle_1.0.5         
-[25] pkgconfig_2.0.3          Matrix_1.7-6             R6_2.6.1                
+[25] pkgconfig_2.0.3          Matrix_1.7-7             R6_2.6.1                
 [28] fastmap_1.2.0            digest_0.6.39            ggnewscale_0.5.2        
-[31] paws.storage_0.11.0      tensor_1.5.1             beachmat_2.29.3         
-[34] labeling_0.4.3           Rarr_2.1.69              spatstat.sparse_3.2-0   
-[37] polyclip_1.10-7          abind_1.4-8              compiler_4.6.2          
-[40] proxy_0.4-29             withr_3.0.3              S7_0.2.2                
-[43] tiff_0.1-12              DBI_1.3.0                R.utils_2.13.0          
-[46] grumpy_0.2.0             duckdb_2.0.0             DelayedArray_0.39.8     
-[49] rjson_0.2.23             classInt_0.4-11          tools_4.6.2             
+[31] paws.storage_0.11.0      tensor_1.5.1             beachmat_2.31.1         
+[34] labeling_0.4.3           Rarr_2.3.13              spatstat.sparse_3.2-0   
+[37] polyclip_1.10-7          abind_1.4-8              compiler_4.7.0          
+[40] proxy_0.4-29             withr_3.0.3              S7_1.0.1                
+[43] tiff_0.1-12              DBI_1.4.0                R.utils_2.13.0          
+[46] grumpy_1.0.0             duckdb_2.0.0             DelayedArray_0.41.0     
+[49] rjson_0.2.23             classInt_0.4-11          tools_4.7.0             
 [52] units_1.0-1              goftest_1.2-3            R.oo_1.27.1             
-[55] glue_1.8.1               nlme_3.1-172             EBImage_4.55.2          
-[58] grid_4.6.2               gtable_0.3.6             R.methodsS3_1.8.2       
-[61] class_7.3-24             ZarrArray_1.1.7          XVector_0.53.0          
+[55] glue_1.8.1               nlme_3.1-173             EBImage_4.57.0          
+[58] grid_4.7.0               gtable_0.3.6             R.methodsS3_1.8.2       
+[61] class_7.3-24             ZarrArray_1.3.1          XVector_0.55.0          
 [64] pillar_1.11.1            lattice_0.23-1           renv_1.3.1              
 [67] deldir_2.0-4             tidyselect_1.2.1         paws.common_0.9.0       
-[70] RBGL_1.89.0              locfit_1.5-9.12          knitr_1.52              
-[73] xfun_0.62                smoothr_1.3.0            fftwtools_0.9-11        
+[70] RBGL_1.91.0              locfit_1.5-9.12          knitr_1.52              
+[73] xfun_0.63                smoothr_1.3.0            fftwtools_0.9-11        
 [76] yaml_2.3.12              evaluate_1.0.5           codetools_0.2-20        
-[79] tibble_3.3.1             BiocManager_1.30.27      graph_1.91.0            
+[79] tibble_3.3.1             BiocManager_1.30.27      graph_1.93.0            
 [82] cli_3.6.6                Rcpp_1.1.2               spatstat.random_3.5-2   
-[85] dbplyr_2.6.0             png_0.1-9                parallel_4.6.2          
-[88] blob_1.3.0               jpeg_0.1-11              bitops_1.1-0            
-[91] SpatialExperiment_1.23.0 scales_1.4.0             e1071_1.7-17            
-[94] purrr_1.2.2              BiocStyle_2.41.0         rlang_1.3.0             </code></pre>
+[85] dbplyr_2.6.0             png_0.1-9                parallel_4.7.0          
+[88] blob_1.3.0               jpeg_0.1-12              bitops_1.1-0            
+[91] SpatialExperiment_1.25.0 scales_1.4.0             e1071_1.7-17            
+[94] purrr_1.2.2              BiocStyle_2.43.0         rlang_1.3.0             </code></pre>
 </div>
 </div>
 </div>
