@@ -288,7 +288,7 @@
     "BiocVersion": {
       "Package": "BiocVersion",
       "Version": "3.25.1",
-      "Source": "Bioconductor",
+      "Source": "GitHub",
       "Title": "Set the appropriate version of Bioconductor packages",
       "Description": "This package provides repository information for the appropriate version of Bioconductor.",
       "Authors@R": "c( person(\"Martin\", \"Morgan\", email = \"martin.morgan@roswellpark.org\", role = \"aut\"), person(\"Marcel\", \"Ramos\", email = \"marcel.ramos@sph.cuny.edu\", role = \"ctb\"), person(\"Bioconductor\", \"Package Maintainer\", email  = \"maintainer@bioconductor.org\", role = c(\"ctb\", \"cre\")))",
@@ -299,6 +299,13 @@
       "License": "Artistic-2.0",
       "Encoding": "UTF-8",
       "RoxygenNote": "6.0.1",
+      "RemoteType": "github",
+      "RemoteHost": "api.github.com",
+      "RemoteRepo": "BiocVersion",
+      "RemoteUsername": "Bioconductor",
+      "RemotePkgRef": "Bioconductor/BiocVersion",
+      "RemoteRef": "HEAD",
+      "RemoteSha": "e43ec1971db99fc0ff3c2a17a690cc5602f63b59",
       "NeedsCompilation": "no",
       "Author": "Martin Morgan [aut], Marcel Ramos [ctb], Bioconductor Package Maintainer [ctb, cre]",
       "Maintainer": "Bioconductor Package Maintainer <maintainer@bioconductor.org>"
