@@ -320,10 +320,6 @@ image_write(vid, gif <- "timeloop.gif")
 ![](../timeloop.gif){width=50%}
 :::
 
-```{r include=FALSE}
-file.remove(gif)
-```
-
 ### Appendix
 
 ::: {.callout-note icon=false, collapse=true}
