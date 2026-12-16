@@ -2473,7 +2473,7 @@
     },
     "curl": {
       "Package": "curl",
-      "Version": "8.2.0",
+      "Version": "8.3.0",
       "Source": "Repository",
       "Type": "Package",
       "Title": "A Modern and Flexible Web Client for R",
@@ -5179,11 +5179,13 @@
         "ZarrArray"
       ],
       "Suggests": [
+        "basilisk",
         "BiocStyle",
         "EBImage",
         "knitr",
         "Rgraphviz",
-        "testthat (>= 3.0.0)"
+        "testthat (>= 3.0.0)",
+        "withr"
       ],
       "biocViews": "DataImport, DataRepresentation, Infrastructure, ImmunoOncology, GeneExpression, Transcriptomics, SingleCell, Spatial",
       "License": "Artistic-2.0",
@@ -5191,7 +5193,7 @@
       "VignetteBuilder": "knitr",
       "BugReports": "https://github.com/HelenaLC/spatialdataR/issues",
       "URL": "https://helenalc.github.io/spatialdataR, https://github.com/HelenaLC/spatialdataR",
-      "Config/roxygen2/version": "8.1.1",
+      "Config/roxygen2/version": "8.1.2",
       "Config/testthat/edition": "3",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
@@ -5199,7 +5201,7 @@
       "RemoteUsername": "HelenaLC",
       "RemotePkgRef": "HelenaLC/spatialdataR@292-rebased",
       "RemoteRef": "292-rebased",
-      "RemoteSha": "34bdfae792084b7c0c706900e9c7cfd62bd2fd2f",
+      "RemoteSha": "63f9f751318b55d5a5ca0c2a4db41c104259ca58",
       "NeedsCompilation": "no",
       "Author": "Helena L. Crowell [aut, cre] (ORCID: <https://orcid.org/0000-0002-4801-1767>), Artür Manukyan [aut] (ORCID: <https://orcid.org/0000-0002-0441-9517>), Hugo Gruson [aut] (ORCID: <https://orcid.org/0000-0002-4094-1476>), Vince Carey [aut] (ORCID: <https://orcid.org/0000-0003-4046-0063>)",
       "Maintainer": "Helena L. Crowell <helena@crowell.eu>"
@@ -5909,7 +5911,7 @@
     },
     "vctrs": {
       "Package": "vctrs",
-      "Version": "0.7.3",
+      "Version": "0.7.4",
       "Source": "Repository",
       "Title": "Vector Helpers",
       "Authors@R": "c( person(\"Hadley\", \"Wickham\", , \"hadley@posit.co\", role = \"aut\"), person(\"Lionel\", \"Henry\", , \"lionel@posit.co\", role = \"aut\"), person(\"Davis\", \"Vaughan\", , \"davis@posit.co\", role = c(\"aut\", \"cre\")), person(\"data.table team\", role = \"cph\", comment = \"Radix sort based on data.table's forder() and their contribution to R's order()\"), person(\"Posit Software, PBC\", role = c(\"cph\", \"fnd\")) )",
@@ -5924,7 +5926,7 @@
         "cli (>= 3.4.0)",
         "glue",
         "lifecycle (>= 1.0.3)",
-        "rlang (>= 1.1.7)"
+        "rlang (>= 1.3.0)"
       ],
       "Suggests": [
         "bit64",
@@ -5946,12 +5948,12 @@
       "VignetteBuilder": "knitr",
       "Config/build/compilation-database": "true",
       "Config/Needs/website": "tidyverse/tidytemplate",
+      "Config/roxygen2/version": "8.1.1",
       "Config/testthat/edition": "3",
       "Config/testthat/parallel": "true",
       "Encoding": "UTF-8",
       "KeepSource": "true",
       "Language": "en-GB",
-      "RoxygenNote": "7.3.3",
       "NeedsCompilation": "yes",
       "Author": "Hadley Wickham [aut], Lionel Henry [aut], Davis Vaughan [aut, cre], data.table team [cph] (Radix sort based on data.table's forder() and their contribution to R's order()), Posit Software, PBC [cph, fnd]",
       "Maintainer": "Davis Vaughan <davis@posit.co>",
