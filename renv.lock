@@ -5,6 +5,10 @@
       {
         "Name": "CRAN",
         "URL": "https://packagemanager.posit.co/cran/latest"
+      },
+      {
+        "Name": "bioc-universe",
+        "URL": "https://bioc.r-universe.dev"
       }
     ]
   },
